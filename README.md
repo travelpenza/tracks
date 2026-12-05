@@ -2,7 +2,14 @@
 
 Открытые данные для приложения TravelPenza.
 
-- `tracks.geojson` — все треки (FeatureCollection, у каждого трека линия LineString и свойства `name`, `distance_km`, `start_date`, `source_file`).
+- GPX-треки лежат по папкам вида туризма: `Вело`, `Лыжи`, `Пешие`, `Сплав`, `Триатлон`.
+- `tracks.geojson` — все треки одним файлом (FeatureCollection, у каждого трека упрощённая линия LineString и свойства `name`, `kind` (`bike`, `ski`, `hiking`, `water`, `triathlon`), `distance_km`, `start_date`, `days`, `moving_hours`, `ele_min_m`, `ele_max_m`, `circular`, `start_place`, `finish_place`, `source_file`). Собирается скриптом.
+
+## Как добавить трек
+
+1. Положить GPX в папку нужного вида туризма.
+2. Запустить `python3 scripts/build_tracks.py` и проверить вывод.
+3. `git add -A && git commit -m "Новые треки" && git push`.
 - `club.json` — настройки клуба, описания походов и анонсы.
 
 ## club.json
